@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SM1 build guide · MarauTech</title><link rel="stylesheet" href="style.css">
+<header><a class="word" href="index.html"><img src="marau.jpg" alt="MarauTech"></a><nav><a href="index.html#files">← All files</a></nav></header>
+<main class="guide"><div class="meta">SM1 &nbsp; / &nbsp; REV B &nbsp; / &nbsp; PROTOTYPE</div><h1>Build guide</h1>
+<p>SM1 carries two standard breakout boards. U1 handles solar and USB charging, power selection and regulation. U2 measures current on the node branch. Run your chosen mesh firmware on a separate compatible radio.</p>
+<img src="sm1.svg" alt="SM1 Rev B top-side wiring reference">
+<h2>01 &nbsp; Match the modules</h2>
+<p>Check the <a href="BOM.csv">BOM</a> and print the board at actual size. Face the MarauTech text upright. U1 must be the <a href="https://learn.adafruit.com/adafruit-bq25185-usb-dc-solar-charger-with-3-3v-buck-board/pinouts">Adafruit BQ25185 with 3.3 V buck</a>. Align its eight-pin row with VIN at the left. USB-C faces left and the pack socket faces the top. Use a tall enough header and insulated support to keep the back of U1 clear of the PCB.</p>
+<p>The optional <a href="https://learn.adafruit.com/adafruit-ina219-current-sensor-breakout/pinouts">INA219 STEMMA QT</a> uses VCC, GND, SCL, SDA, VIN− and VIN+ from left to right. Verify the header order against the board you have. Leave its screw terminal unused.</p>
+<h2>02 &nbsp; Assemble unpowered</h2>
+<p>Fit R1, R2, D1, F1 and C1 first. D1 has its band at K on the left. C2 positive is on the left. Fit headers and screw terminals, then the modules. Read both terminal blocks from left to right as ground then positive. Check continuity and polarity before adding energy sources.</p>
+<table><thead><tr><th>Mode</th><th>U2</th><th>JP1</th><th>JP2</th></tr></thead><tbody><tr><td>Basic</td><td>Omit</td><td>Closed</td><td>Open</td></tr><tr><td>Measure</td><td>Installed</td><td>Open</td><td>Open</td></tr><tr><td>Disable buck</td><td>Either</td><td>As above</td><td>Closed</td></tr></tbody></table>
+<p>JP2 pulls EN low. The battery, divider and charger can remain live. Remove the battery, USB and panel before changing jumpers or wiring.</p>
+<h2>03 &nbsp; Check power</h2>
+<p>Start with USB-C alone and no radio. Measure J2 under a small dummy load. Try a current-limited 6 V supply at J1 separately. F1 and D1 drop some input voltage. Verify VIN under load. This module uses input voltage regulation for solar use. It does not implement a full maximum power point tracker.</p>
+<p>With the module in its factory configuration, use a protected single-cell 3.7 V nominal Li-ion or LiPo pack rated for 4.2 V charging and at least the configured 1 A charge current. Check JST polarity with a meter. Do not use LiFePO4 in this configuration. Respect pack temperature limits and provide independent thermal and low-voltage protection. Never leave initial charging tests unattended.</p>
+<p>Connect only a radio with a documented direct 3.3 V supply input. Avoid feeding USB, battery or another supply into the radio at the same time. A buck converter cannot hold 3.3 V throughout every pack discharge. Test the lowest expected voltage and transmit peaks before deployment.</p>
+<h2>04 &nbsp; Read the instruments</h2>
+<p>J3 connects to a separately USB-powered XIAO ESP32-S3. Wire G to ground, A to GPIO1, C to GPIO6 and D to GPIO5. Keep power rails separate. Avoid connecting to an unpowered reader or bus. For current readings install U2 at address 0x40 with JP1 open. Download <a href="sm1.yaml" download>sm1.yaml</a> and run in a Python 3.12 virtual environment.</p>
+<pre>python -m pip install esphome==2026.12.3
+python -m esphome run sm1.yaml</pre>
+<p>Choose the reader USB port and watch the logs. The 1 MΩ divider gives about half the pack voltage. Confirm the estimate against a meter. The INA219 reads the load after its shunt. For the runtime calculator use average draw measured directly at the pack, including controller overhead.</p>
+<p><a href="TESTS.md">Bench checklist</a> · <a href="index.html#runtime">Estimate runtime</a></p></main>
+<footer>MarauTech &nbsp; / &nbsp; SM1 <a href="index.html">Overview ↗</a></footer></html>

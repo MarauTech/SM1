@@ -1,0 +1,35 @@
+# External, separately USB-powered XIAO ESP32-S3 bench reader. No radio firmware.
+esphome:
+  name: sm1-meter
+esp32:
+  board: seeed_xiao_esp32s3
+  framework:
+    type: esp-idf
+logger:
+  hardware_uart: USB_SERIAL_JTAG
+i2c:
+  sda: GPIO5
+  scl: GPIO6
+  frequency: 100kHz
+  scan: true
+sensor:
+  - platform: adc
+    pin: GPIO1
+    name: "Pack voltage estimate"
+    attenuation: 12db
+    update_interval: 5s
+    accuracy_decimals: 2
+    filters:
+      - multiply: 2.0
+  - platform: ina219
+    address: 0x40
+    shunt_resistance: 0.1 ohm
+    max_voltage: 16V
+    max_current: 1A
+    bus_voltage:
+      name: "Node voltage"
+    current:
+      name: "Node current"
+    power:
+      name: "Node power"
+    update_interval: 5s

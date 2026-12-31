@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SM1 Solar Mesh · MarauTech</title>
+<meta name="description" content="Build a solar supply for a 3.3 V mesh node. Inspect the SM1 Rev B carrier, estimate battery runtime and download its production files.">
+<link rel="stylesheet" href="style.css">
+<header><a class="word" href="https://github.com/MarauTech"><img src="marau.jpg" alt="MarauTech"></a><nav><a href="#runtime">Runtime</a><a href="#wiring">Wiring</a><a href="#files">Files ↓</a></nav></header>
+<main>
+<section class="hero"><div><div class="meta"><b></b>Engineering prototype &nbsp; / &nbsp; Rev B</div>
+<h1>SM1<span>.</span></h1>
+<h2>Solar Mesh</h2>
+<p>A solar power carrier for a 3.3 V radio node. Fit the charger, connect your panel and choose whether to measure the current your radio draws.</p>
+<a class="cta" href="#runtime">Estimate runtime <span>↘</span></a></div>
+<figure><a href="sm1.svg"><img src="sm1.svg" alt="Top view of the bare SM1 PCB with charger at left, meter at right, solar input and node output below"></a><figcaption>01 &nbsp; / &nbsp; Top view · before pour <span>81.28 × 53.34 mm</span></figcaption></figure></section>
+<section id="runtime"><div class="meta">02 &nbsp; / &nbsp; Energy budget</div><div class="split"><div><h2>How long after sunset?</h2>
+<p>Enter average current measured at the battery, including the regulator, LEDs and radio bursts. Pick a usable fraction to allow for reserve and voltage drop.</p>
+<label>Rated capacity <output id="oc"></output><input id="capacity" type="range" min="500" max="10000" step="100" value="3000"></label>
+<label>Average battery draw <output id="od"></output><input id="draw" type="range" min="1" max="250" value="50"></label>
+<label>Usable fraction <output id="ou"></output><input id="usable" type="range" min="20" max="100" step="5" value="80"></label></div>
+<div class="plot"><div class="meta">Estimated time without sun</div><strong id="hours" aria-live="polite"></strong>
+<svg viewBox="0 0 400 160" role="img" aria-label="Estimated usable charge remaining over time with no solar input"><path stroke="#4e5652" d="M22 12H389M22 69H389M22 126H389"/><path d="M22 12L389 126H22Z" fill="#fff066" opacity=".1"/><path stroke="#fff066" stroke-width="2.3" d="M22 12L389 126"/><g fill="#e7e9dd" font-family="monospace" font-size="11"><text x="22" y="146">0 h</text><text x="205" y="146" text-anchor="middle" id="half"></text><text x="389" y="146" text-anchor="end" id="end"></text><text x="389" y="24" text-anchor="end" id="charge"></text></g></svg>
+<small>Constant draw model · no solar input</small></div></div></section>
+<section id="wiring"><div class="meta">03 &nbsp; / &nbsp; Assembly</div><div class="split"><div><h2>Choose the current path</h2>
+<p>With the INA219 fitted, leave JP1 open. For a simpler build, omit the meter and bridge JP1. Leave JP2 open for normal operation.</p>
+<a class="cta" href="guide.html">Read build guide <span>↗</span></a></div><div>
+<dl><dt>J1</dt><dd>Ground · 6 V nominal solar panel +</dd><dt>U1</dt><dd>Adafruit BQ25185 with 3.3 V buck · USB-C left</dd><dt>U2</dt><dd>Adafruit INA219 STEMMA QT · optional</dd><dt>J2</dt><dd>Ground · 3.3 V nominal output</dd><dt>J3</dt><dd>Ground · half pack voltage · SCL · SDA</dd></dl>
+<p>Use a protected one-cell pack matched to U1. Check polarity and charging limits first. J2 is for compatible 3.3 V inputs only. The radio, modules, panel and pack are separate parts.</p></div></div></section>
+<section id="files"><div class="meta">04 &nbsp; / &nbsp; Revision B</div><div class="split"><div><h2>Build files</h2><p>The board passed layout checks. Test the supply and radio under load before field use. The carrier runs without software. The optional firmware runs on a separate bench reader.</p></div>
+<div class="files"><a href="MarauTech-SM1-B.eprj2" download>EasyEDA Pro project <span>EPRJ2 ↓</span></a><a href="SM1-RevB-Gerber.zip" download>Gerbers &amp; drills <span>ZIP ↓</span></a><a href="MarauTech-SM1-B.zip" download>EAGLE source pair <span>ZIP ↓</span></a><a href="BOM.csv" download>Bill of materials <span>CSV ↓</span></a><a href="sm1.yaml" download>ESPHome bench reader <span>YAML ↓</span></a><a href="guide.html">Assembly guide <span>HTML ↗</span></a><a href="INSTRUKCJA.md" download lang="pl">Instrukcja po polsku <span>MD ↓</span></a><a href="TESTS.md" download>Bench checklist <span>MD ↓</span></a><a href="https://github.com/MarauTech/SM1">Source on GitHub <span>↗</span></a></div></div></section></main>
+<footer>MarauTech &nbsp; / &nbsp; SM1 <a href="https://marautech.github.io/FC4/">FC4 fan controller ↗</a></footer>
+<script src="runtime.js"></script></html>
